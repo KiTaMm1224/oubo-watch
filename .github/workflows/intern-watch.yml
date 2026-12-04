@@ -2,7 +2,8 @@ name: インターン監視
 
 on:
   schedule:
-    - cron: "17 20 * * 4"   # 毎週金曜 5:17（日本時間）。Claude の金曜チェックより前に作る
+    - cron: "17 20 * * *"   # 毎日 5:17（日本時間）
+    - cron: "47 23 * * 4"   # 金曜 8:47（日本時間）の予備。Claude の金曜チェックより前に作る
   workflow_dispatch:
   push:
     branches: [main]
