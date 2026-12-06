@@ -1,24 +1,15 @@
-00:47:33 OK bpc 3.0s
-00:47:40 OK kikkake_open 7.7s
-00:47:46 OK kikkake_recent 5.5s
-00:48:03 OK kikkake_abroad 17.0s
-00:48:08 OK jdn_idea 4.7s
-00:48:13 OK jdn_business 4.9s
-00:48:19 OK koubo_college 6.2s
-00:48:21 OK koubo_student 2.1s
-00:48:24 OK koubo_thesis 3.2s
-00:48:27 OK koubo_planning 3.4s
-00:48:37 OK sterfield 9.6s
-00:48:58 OK compedia 20.9s
-00:48:58 NG jetro_jstarx: robots.txt で取得が止められている
-00:48:58 Traceback (most recent call last):
-  File "/home/runner/work/oubo-watch/oubo-watch/watch.py", line 461, in main
-    st, added = run_page(src, prev, today)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/oubo-watch/oubo-watch/watch.py", line 299, in run_page
-    c = fetch(src["urls"][0])
-        ^^^^^^^^^^^^^^^^^^^^^
-PermissionError: robots.txt で取得が止められている
-
-00:48:59 OK cao_youth 1.3s
-00:49:01 OK tomodachi 2.0s
+00:49:16 OK bpc 3.6s
+00:49:25 OK kikkake_open 8.2s
+00:49:30 OK kikkake_recent 5.6s
+00:49:43 OK kikkake_abroad 13.0s
+00:49:46 OK jdn_idea 3.3s
+00:49:51 OK jdn_business 4.5s
+00:49:56 OK koubo_college 5.4s
+00:49:58 OK koubo_student 2.1s
+00:50:02 OK koubo_thesis 3.3s
+00:50:06 OK koubo_planning 4.2s
+00:50:16 OK sterfield 10.4s
+00:50:38 OK compedia 21.5s
+00:50:40 OK jetro_jstarx 1.7s
+00:50:41 OK cao_youth 1.1s
+00:50:43 OK tomodachi 2.4s
