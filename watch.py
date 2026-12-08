@@ -260,6 +260,12 @@ def run_list(src, prev, today):
     prev_count = (prev or {}).get("count", 0)
     if prev_count and len(items) < prev_count * SHRINK_LIMIT:
         raise RuntimeError(f"件数が前回の半分未満（{prev_count}件 → {len(items)}件）。取り損ねの可能性")
+    raw_count = len(items)
+    # include：タイトルがこの正規表現に合うものだけ残す（PR TIMES の検索など、関係ないものが多い一覧用）。
+    # 取り損ねの判定は絞り込む前の件数で行う。
+    if src.get("include"):
+        inc = re.compile(src["include"])
+        items = {u: r for u, r in items.items() if inc.search(r["title"] or "")}
     # first_run_new：一覧を新しく足したとき、初回の分も「新着」として出す（応募ナビにまだないものを確かめてもらうため）
     baseline = prev is None and not src.get("first_run_new")
     known = dict((prev or {}).get("items", {}))
@@ -291,7 +297,7 @@ def run_list(src, prev, today):
     else:  # 基準を作った日（同じ日のうちは新着の判定をしない）
         baseline_on = prev.get("baseline_on") or min(
             [r["first_seen"] for r in known.values() if r.get("baseline") and r.get("first_seen")] or [today])
-    return {"type": "list", "count": len(items), "items": known, "last_ok": today,
+    return {"type": "list", "count": raw_count, "kept": len(items), "items": known, "last_ok": today,
             "baseline_on": baseline_on}, new_today
 
 
@@ -477,7 +483,9 @@ def main(now=None):
                                    "text": f"新着が多すぎる（{window_new}件）→ 自分で見て回る"}
                 else:
                     status[sid] = {"ok": True, "mark": "✓",
-                                   "text": f"取得できた（一覧{st['count']}件、今日の新着{new_today}件）"}
+                                   "text": f"取得できた（一覧{st['count']}件"
+                                           + (f"、うち対象{st['kept']}件" if src.get("include") else "")
+                                           + f"、今日の新着{new_today}件）"}
             log(f"OK {sid} {time.time() - t0:.1f}s")
         except Exception as e:  # 取れなかったサイトは前回の記録を残し、Claude に見て回ってもらう
             status[sid] = {"ok": False, "mark": "✗", "text": f"取得できなかった（{e}）→ 自分で見て回る"}

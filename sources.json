@@ -2,14 +2,18 @@
   {
     "id": "bpc",
     "name": "ビジネスプランコンテスト情報（大学生向け2026）",
-    "urls": ["https://business-plan-contest.com/introduce/2026businessplan_university/"],
+    "urls": [
+      "https://business-plan-contest.com/introduce/2026businessplan_university/"
+    ],
     "detail": "^https?://business-plan-contest\\.com/contest\\d+$",
     "use_heading": true
   },
   {
     "id": "kikkake_open",
     "name": "きっかけポータル 募集中",
-    "urls": ["https://kikkakeportal.com/opportunity-search?kp_search=1&kp_openstatus=open"],
+    "urls": [
+      "https://kikkakeportal.com/opportunity-search?kp_search=1&kp_openstatus=open"
+    ],
     "pages": "https://kikkakeportal.com/opportunity-search/page/{n}?kp_search=1&kp_openstatus=open",
     "max_pages": 15,
     "detail": "^https?://kikkakeportal\\.com/\\d{4}/\\d{2}/\\d{2}/\\d+$"
@@ -17,7 +21,9 @@
   {
     "id": "kikkake_recent",
     "name": "きっかけポータル 新着・更新",
-    "urls": ["https://kikkakeportal.com/opportunity-search?kp_recent=1"],
+    "urls": [
+      "https://kikkakeportal.com/opportunity-search?kp_recent=1"
+    ],
     "pages": "https://kikkakeportal.com/opportunity-search/page/{n}?kp_recent=1",
     "max_pages": 3,
     "detail": "^https?://kikkakeportal\\.com/\\d{4}/\\d{2}/\\d{2}/\\d+$"
@@ -25,7 +31,9 @@
   {
     "id": "kikkake_abroad",
     "name": "きっかけポータル 海外プロジェクト",
-    "urls": ["https://kikkakeportal.com/category/find_project/project_abroad"],
+    "urls": [
+      "https://kikkakeportal.com/category/find_project/project_abroad"
+    ],
     "pages": "https://kikkakeportal.com/category/find_project/project_abroad/page/{n}",
     "max_pages": 15,
     "detail": "^https?://kikkakeportal\\.com/\\d{4}/\\d{2}/\\d{2}/\\d+$"
@@ -33,7 +41,9 @@
   {
     "id": "jdn_idea",
     "name": "JDN アイデア",
-    "urls": ["https://compe.japandesign.ne.jp/category/idea/"],
+    "urls": [
+      "https://compe.japandesign.ne.jp/category/idea/"
+    ],
     "pages": "https://compe.japandesign.ne.jp/category/idea/page/{n}/",
     "max_pages": 30,
     "detail": "^https?://compe\\.japandesign\\.ne\\.jp/[a-z0-9]+(?:-[a-z0-9]+)+$",
@@ -42,7 +52,9 @@
   {
     "id": "jdn_business",
     "name": "JDN アイデア（ビジネス）",
-    "urls": ["https://compe.japandesign.ne.jp/category/idea/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9/"],
+    "urls": [
+      "https://compe.japandesign.ne.jp/category/idea/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9/"
+    ],
     "pages": "https://compe.japandesign.ne.jp/category/idea/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9/page/{n}/",
     "max_pages": 10,
     "detail": "^https?://compe\\.japandesign\\.ne\\.jp/[a-z0-9]+(?:-[a-z0-9]+)+$",
@@ -51,39 +63,54 @@
   {
     "id": "koubo_college",
     "name": "公募ガイド 大学生向け",
-    "urls": ["https://koubo.jp/student/college"],
+    "urls": [
+      "https://koubo.jp/student/college"
+    ],
     "detail": "^https?://koubo\\.jp/contest/\\d+$"
   },
   {
     "id": "koubo_student",
     "name": "公募ガイド 学生向け",
-    "urls": ["https://koubo.jp/student/all"],
+    "urls": [
+      "https://koubo.jp/student/all"
+    ],
     "detail": "^https?://koubo\\.jp/contest/\\d+$"
   },
   {
     "id": "koubo_thesis",
     "name": "公募ガイド 論文",
-    "urls": ["https://koubo.jp/category/writing/thesis"],
+    "urls": [
+      "https://koubo.jp/category/writing/thesis"
+    ],
     "detail": "^https?://koubo\\.jp/contest/\\d+$"
   },
   {
     "id": "koubo_planning",
     "name": "公募ガイド 企画・ビジネスプラン",
-    "urls": ["https://koubo.jp/category/planning/planning"],
+    "urls": [
+      "https://koubo.jp/category/planning/planning"
+    ],
     "detail": "^https?://koubo\\.jp/contest/\\d+$",
     "first_run_new": true
   },
   {
     "id": "sterfield",
     "name": "Sterfield",
-    "urls": ["https://compe.sterfield.jp/", "https://compe.sterfield.jp/new", "https://compe.sterfield.jp/deadline"],
+    "urls": [
+      "https://compe.sterfield.jp/",
+      "https://compe.sterfield.jp/new",
+      "https://compe.sterfield.jp/deadline"
+    ],
     "detail": "^https?://compe\\.sterfield\\.jp/[a-z0-9]+(?:-[a-z0-9]+)*$",
     "exclude": "^https?://compe\\.sterfield\\.jp/(new|deadline|rank|ranking|editor|category|tag|page|author|feed|about|contact|privacy|privacy-policy|sitemap|search|company|terms|faq|login|mypage|news|guide|howto|mail|form|inquiry)$"
   },
   {
     "id": "compedia",
     "name": "Compedia",
-    "urls": ["https://compedia.jp/contests/", "https://compedia.jp/new/"],
+    "urls": [
+      "https://compedia.jp/contests/",
+      "https://compedia.jp/new/"
+    ],
     "pages": "https://compedia.jp/contests?page={n}",
     "max_pages": 10,
     "detail": "^https?://compedia\\.jp/\\d+$"
@@ -92,18 +119,79 @@
     "id": "jetro_jstarx",
     "type": "page",
     "name": "ジェトロ J-StarX",
-    "urls": ["https://www.jetro.go.jp/services/j-starx/"]
+    "urls": [
+      "https://www.jetro.go.jp/services/j-starx/"
+    ]
   },
   {
     "id": "cao_youth",
     "type": "page",
     "name": "内閣府 青年国際交流",
-    "urls": ["https://www8.cao.go.jp/youth/kouryu/nihon_sanka.html"]
+    "urls": [
+      "https://www8.cao.go.jp/youth/kouryu/nihon_sanka.html"
+    ]
   },
   {
     "id": "tomodachi",
     "type": "page",
     "name": "TOMODACHI",
-    "urls": ["https://usjapantomodachi.org/ja/"]
+    "urls": [
+      "https://usjapantomodachi.org/ja/"
+    ]
+  },
+  {
+    "id": "prtimes_abroad",
+    "name": "PR TIMES 学生×海外の検索",
+    "urls": [
+      "https://prtimes.jp/main/action.php?run=html&page=searchkey&search_word=%E5%AD%A6%E7%94%9F%20%E6%B5%B7%E5%A4%96%E6%B8%A1%E8%88%AA",
+      "https://prtimes.jp/main/action.php?run=html&page=searchkey&search_word=%E5%A4%A7%E5%AD%A6%E7%94%9F%20%E6%B5%B7%E5%A4%96%20%E7%84%A1%E6%96%99",
+      "https://prtimes.jp/main/action.php?run=html&page=searchkey&search_word=%E5%AD%A6%E7%94%9F%20%E6%B5%B7%E5%A4%96%E6%B4%BE%E9%81%A3%20%E5%8B%9F%E9%9B%86",
+      "https://prtimes.jp/main/action.php?run=html&page=searchkey&search_word=%E7%95%99%E5%AD%A6%20%E5%A5%A8%E5%AD%A6%E9%87%91%20%E5%8B%9F%E9%9B%86",
+      "https://prtimes.jp/main/action.php?run=html&page=searchkey&search_word=%E5%AD%A6%E7%94%9F%20%E6%B5%B7%E5%A4%96%E7%A0%94%E4%BF%AE%20%E5%8F%82%E5%8A%A0%E8%80%85"
+    ],
+    "detail": "^https?://prtimes\\.jp/main/html/rd/p/\\d+\\.\\d+\\.html$",
+    "include": "^(?=.*(学生|大学生|若者|ユース|青年|Z世代|若手))(?=.*(海外|留学|渡航|派遣|世界|グローバル|国際))(?=.*(募集|支援|無料|無償|招待|応募|奨学|参加者|選抜|プロジェクト|プログラム))",
+    "first_run_new": true
+  },
+  {
+    "id": "waseda_cie",
+    "name": "早稲田 留学センター（奨学金・短期プログラム）",
+    "urls": [
+      "https://www.waseda.jp/inst/cie/news?tag=aid",
+      "https://www.waseda.jp/inst/cie/news?tag=short-term-program"
+    ],
+    "detail": "^https?://www\\.waseda\\.jp/inst/cie/news/\\d+$"
+  },
+  {
+    "id": "tobitate_news",
+    "type": "page",
+    "name": "トビタテ！留学JAPAN ニュース",
+    "urls": [
+      "https://tobitate-mext.jasso.go.jp/news/"
+    ]
+  },
+  {
+    "id": "jasso_ryugaku",
+    "type": "page",
+    "name": "JASSO 海外留学支援サイト",
+    "urls": [
+      "https://ryugaku.jasso.go.jp/"
+    ]
+  },
+  {
+    "id": "bonvoyage",
+    "type": "page",
+    "name": "Bon Voyage Project",
+    "urls": [
+      "https://bonvoyage-project.com/"
+    ]
+  },
+  {
+    "id": "alumnote_news",
+    "type": "page",
+    "name": "Alumnote お知らせ（Bon Voyage の主催）",
+    "urls": [
+      "https://corporate.alumnote.jp/news/"
+    ]
   }
 ]
