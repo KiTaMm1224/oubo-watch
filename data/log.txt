@@ -1,24 +1,39 @@
-04:55:36 OK bpc 3.0s
-04:55:42 OK kikkake_open 6.6s
-04:55:48 OK kikkake_recent 5.4s
-04:56:06 OK kikkake_abroad 17.9s
-04:56:13 OK jdn_idea 7.3s
-04:56:17 OK jdn_business 4.3s
-04:56:20 OK koubo_college 2.8s
-04:56:25 OK koubo_student 5.3s
-04:56:29 OK koubo_thesis 3.1s
-04:56:32 OK koubo_planning 3.5s
-04:56:42 OK sterfield 9.8s
-04:57:02 OK compedia 20.2s
-04:57:02 NG jetro_jstarx: robots.txt で取得が止められている
-04:57:02 Traceback (most recent call last):
-  File "/home/runner/work/oubo-watch/oubo-watch/watch.py", line 461, in main
+12:32:07 OK bpc 3.6s
+12:32:17 OK kikkake_open 9.9s
+12:32:24 OK kikkake_recent 6.8s
+12:32:41 OK kikkake_abroad 17.3s
+12:32:48 OK jdn_idea 7.6s
+12:32:53 OK jdn_business 4.5s
+12:32:57 OK koubo_college 3.7s
+12:32:59 OK koubo_student 2.2s
+12:33:03 OK koubo_thesis 3.8s
+12:33:09 OK koubo_planning 6.0s
+12:33:19 OK sterfield 10.2s
+12:33:43 OK compedia 23.8s
+12:33:43 NG jetro_jstarx: robots.txt で取得が止められている
+12:33:43 Traceback (most recent call last):
+  File "/home/runner/work/oubo-watch/oubo-watch/watch.py", line 467, in main
     st, added = run_page(src, prev, today)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/oubo-watch/oubo-watch/watch.py", line 299, in run_page
+  File "/home/runner/work/oubo-watch/oubo-watch/watch.py", line 305, in run_page
     c = fetch(src["urls"][0])
         ^^^^^^^^^^^^^^^^^^^^^
 PermissionError: robots.txt で取得が止められている
 
-04:57:03 OK cao_youth 0.7s
-04:57:05 OK tomodachi 2.0s
+12:33:44 OK cao_youth 1.2s
+12:33:46 OK tomodachi 2.0s
+12:33:56 OK prtimes_abroad 9.7s
+12:33:56 NG waseda_cie: robots.txt で取得が止められている
+12:33:56 Traceback (most recent call last):
+  File "/home/runner/work/oubo-watch/oubo-watch/watch.py", line 474, in main
+    st, new_today = run_list(src, prev, today)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/oubo-watch/oubo-watch/watch.py", line 257, in run_list
+    items = collect_list(src)
+            ^^^^^^^^^^^^^^^^^
+PermissionError: robots.txt で取得が止められている
+
+12:33:57 OK tobitate_news 1.2s
+12:33:59 OK jasso_ryugaku 1.5s
+12:33:59 OK bonvoyage 0.3s
+12:34:00 OK alumnote_news 1.2s
