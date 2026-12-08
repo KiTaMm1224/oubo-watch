@@ -61,6 +61,7 @@ DATE_RX = (
     re.compile(r"(20\d{2})\s*[年/.\-]\s*(\d{1,2})\s*[月/.\-]\s*(\d{1,2})"),
     re.compile(r"(20\d{2})(\d{2})/(\d{1,2})(?!\d)"),   # 例：Sterfield の「202612/15」
 )
+PUB_RX = re.compile(r"20\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日(?:\s*\d{1,2}\s*時\s*\d{1,2}\s*分)?|\d+\s*(?:時間|分)前")
 BLOCKS = {"li", "article", "tr", "dd", "dt", "div", "section", "td", "p", "figure"}
 STOP_AT = {"body", "html", "main", "ul", "ol", "table", "tbody"}
 
@@ -175,6 +176,8 @@ def merge(into, got):
         if t and (not cur["title"] or (len(t) > len(cur["title"]) and len(t) <= MAX_TITLE)):
             cur["title"] = t[:MAX_TITLE]
         cur["dates"] |= rec["dates"]
+        if rec.get("pub"):
+            cur["pub"] = cur.get("pub", set()) | rec["pub"]
 
 
 def extract(content, page_url, src):
@@ -193,6 +196,12 @@ def extract(content, page_url, src):
             continue
         text = clean(a.get_text(" "))
         ctx = context_of(a)
+        if src.get("pub_dates"):  # 一覧の日付が「公開日」のサイト（PR TIMES など）：締切と混ぜず、別に持つ
+            pub = dates_in(text) | dates_in(ctx)
+            text = norm(PUB_RX.sub(" ", text))
+            title = text if not is_generic(text) else norm(PUB_RX.sub(" ", clean(ctx)))
+            merge(found, {url: {"title": title[:MAX_TITLE], "dates": set(), "pub": pub}})
+            continue
         head = ""
         if is_generic(text) or src.get("use_heading"):
             h = a.find_previous(["h1", "h2", "h3", "h4"])
@@ -266,6 +275,11 @@ def run_list(src, prev, today):
     if src.get("include"):
         inc = re.compile(src["include"])
         items = {u: r for u, r in items.items() if inc.search(r["title"] or "")}
+    # pub_max_days：公開日がこの日数より前のものは落とす（検索結果に古いリリースが混ざるため）。公開日が「〜時間前」だけのものは新しいので残す
+    if src.get("pub_max_days"):
+        lim = int(src["pub_max_days"])
+        items = {u: r for u, r in items.items()
+                 if not r.get("pub") or min(days_ago(d, today) for d in r["pub"]) <= lim}
     # first_run_new：一覧を新しく足したとき、初回の分も「新着」として出す（応募ナビにまだないものを確かめてもらうため）
     baseline = prev is None and not src.get("first_run_new")
     known = dict((prev or {}).get("items", {}))

@@ -151,16 +151,9 @@
     ],
     "detail": "^https?://prtimes\\.jp/main/html/rd/p/\\d+\\.\\d+\\.html$",
     "include": "^(?=.*(学生|大学生|若者|ユース|青年|Z世代|若手))(?=.*(海外|留学|渡航|派遣|世界|グローバル|国際))(?=.*(募集|支援|無料|無償|招待|応募|奨学|参加者|選抜|プロジェクト|プログラム))",
-    "first_run_new": true
-  },
-  {
-    "id": "waseda_cie",
-    "name": "早稲田 留学センター（奨学金・短期プログラム）",
-    "urls": [
-      "https://www.waseda.jp/inst/cie/news?tag=aid",
-      "https://www.waseda.jp/inst/cie/news?tag=short-term-program"
-    ],
-    "detail": "^https?://www\\.waseda\\.jp/inst/cie/news/\\d+$"
+    "first_run_new": true,
+    "pub_dates": true,
+    "pub_max_days": 30
   },
   {
     "id": "tobitate_news",
