@@ -1,29 +1,20 @@
-08:14:31 OK bpc 3.3s
-08:14:46 OK kikkake_open 14.5s
-08:14:58 OK kikkake_recent 12.4s
-08:15:30 OK kikkake_abroad 32.0s
-08:15:37 OK jdn_idea 6.7s
-08:15:41 OK jdn_business 4.4s
-08:15:41 OK koubo_college 0.2s
-08:15:43 OK koubo_student 2.1s
-08:15:45 OK koubo_thesis 1.9s
-08:15:47 OK koubo_planning 2.1s
-08:15:59 OK sterfield 11.5s
-08:17:00 NG compedia: ReadTimeout
-08:17:00 Traceback (most recent call last):
-  File "/home/runner/work/oubo-watch/oubo-watch/watch.py", line 488, in main
-    st, new_today = run_list(src, prev, today)
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/oubo-watch/oubo-watch/watch.py", line 266, in run_list
-    items = collect_list(src)
-            ^^^^^^^^^^^^^^^^^
-RuntimeError: ReadTimeout
-
-08:17:01 OK jetro_jstarx 1.0s
-08:17:02 OK cao_youth 1.3s
-08:17:04 OK tomodachi 2.0s
-08:17:15 OK prtimes_abroad 10.4s
-08:17:16 OK tobitate_news 1.2s
-08:17:17 OK jasso_ryugaku 1.5s
-08:17:18 OK bonvoyage 0.4s
-08:17:19 OK alumnote_news 1.2s
+11:36:09 OK bpc 3.0s
+11:36:20 OK kikkake_open 11.5s
+11:36:32 OK kikkake_recent 11.9s
+11:37:02 OK kikkake_abroad 30.1s
+11:37:07 OK jdn_idea 4.8s
+11:37:11 OK jdn_business 4.3s
+11:37:12 OK koubo_college 0.3s
+11:37:15 OK koubo_student 3.7s
+11:37:17 OK koubo_thesis 1.9s
+11:37:21 OK koubo_planning 4.0s
+11:37:32 OK sterfield 10.7s
+11:37:57 OK compedia 25.0s
+11:37:58 OK jetro_jstarx 1.0s
+11:37:59 OK cao_youth 0.7s
+11:38:00 OK tomodachi 1.8s
+11:38:10 OK prtimes_abroad 9.8s
+11:38:11 OK tobitate_news 1.0s
+11:38:12 OK jasso_ryugaku 1.3s
+11:38:13 OK bonvoyage 0.2s
+11:38:13 OK alumnote_news 0.9s
